@@ -1,26 +1,25 @@
-name: Docker
+name: Build and Deploy
 
 on:
   workflow_dispatch:
+  workflow_call:
   push:
     branches:
       - master
-    tags:
-      - 'v*'
     paths-ignore:
       - '**/.gitignore'
       - '**/README.md'
+
+permissions:
+  contents: read    # actions/checkout
+  packages: write   # push image to ghcr.io
 
 env:
   REGISTRY: ghcr.io
   IMAGE_NAME: ${{ github.repository }}
 
-permissions:
-  contents: read
-  packages: write
-
 jobs:
-  docker:
+  build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repo
@@ -42,6 +41,12 @@ jobs:
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v4
 
+      - name: Resolve nginx base image digest
+        id: base
+        run: |
+          d=$(docker buildx imagetools inspect nginx:stable --format '{{.Manifest.Digest}}')
+          echo "digest=$d" >> "$GITHUB_OUTPUT"
+
       - name: Docker metadata
         id: meta
         uses: docker/metadata-action@v6
@@ -55,14 +60,62 @@ jobs:
           username: ${{ github.repository_owner }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Build image (local, for testing)
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          load: true
+          pull: true
+          build-args: BASE_DIGEST=${{ steps.base.outputs.digest }}
+          tags: site-test:ci
+
+      - name: Smoke test image
+        run: |
+          docker run -d --name site-test -p 8080:80 site-test:ci
+
+          # Wait for nginx to come up (up to ~15s)
+          for i in $(seq 1 15); do
+            curl -fs -o /dev/null http://localhost:8080/ && break
+            sleep 1
+          done
+
+          # nginx config is valid
+          docker exec site-test nginx -t
+
+          # Home page serves and contains expected content
+          curl -fsS http://localhost:8080/ | grep -qi "<title>"
+
+          # Directory redirect has no internal port (absolute_redirect off)
+          loc=$(curl -sI http://localhost:8080/about | awk -F': ' 'tolower($1)=="location"{print $2}' | tr -d '\r')
+          [[ "$loc" == "/about/" ]] || { echo "Unexpected redirect: $loc"; exit 1; }
+
+          # Sections load
+          for p in /about/ /antennas/ /equipment/; do
+            curl -fsS -o /dev/null "http://localhost:8080$p"
+          done
+
+          # Custom 404 is served with a 404 status
+          code=$(curl -s -o /dev/null -w '%{http_code}' http://localhost:8080/does-not-exist)
+          [[ "$code" == "404" ]] || { echo "Expected 404, got $code"; exit 1; }
+
+      - name: Dump container logs on failure
+        if: failure()
+        run: docker logs site-test || true
+
       - name: Build and push
         uses: docker/build-push-action@v7
         with:
           context: .
           push: true
+          pull: true
+          build-args: BASE_DIGEST=${{ steps.base.outputs.digest }}
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
 
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
       - name: Trigger watchtower
         shell: bash
         env:
