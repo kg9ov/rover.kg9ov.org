@@ -10,7 +10,7 @@ True to form for me it seems, it was a few days before the contest and I still h
 
 While the new network gear worked flawlessly all weekend, Murphy seemed to dig his hands in elsewhere just to keep things interesting.  Not even an hour in and the inverter that runs the main computer and monitors faulted and reset out of the blue.  When the computer rebooted, it was not happy.  A few reboots and some fixing later, everything was running and Qs were going in the log again.  Then, somewhere between the first couple of stops, the computer decided it didn't want to be on the network anymore and a reboot was the only thing that helped.  Not any major issues thankfully, but just enough here and there to be annoying.
 
-As for the bands, well, I guess we used up all the Magic last month in [June VHF]({{< ref "2023-ARRL-June-VHF.md">}}).  The sporadic Es were really sporadic.  Moving between grids would bring a little excitement to it as all the fixed stations start to pile on to the "new one" that just showed up to briefly cure their boredom.  Then, back to the grind of trying to dig out something new to work.
+As for the bands, well, I guess we used up all the Magic last month in [June VHF]({{< relref "2023-ARRL-June-VHF.md">}}).  The sporadic Es were really sporadic.  Moving between grids would bring a little excitement to it as all the fixed stations start to pile on to the "new one" that just showed up to briefly cure their boredom.  Then, back to the grind of trying to dig out something new to work.
 
 Somehow though, even with the less than stellar band conditions, I still managed to greatly improve my score compared to the previous two years for this contest.  So, I guess that is a plus.
 

@@ -3,7 +3,7 @@ title: "2025 CQ World Wide VHF"
 date: 2025-07-20T13:15:35-05:00
 featured-image: "rover-2025-cqww-vhf.jpg"
 ---
-No positive changes to the rover since [June VHF]({{< ref "2025-ARRL-June-VHF.md">}}).  One of the main computer monitors was acting a little flaky prior to June VHF not wanting to power up but finally did.  I went to start everything up again Field Day weekend and again the monitor wouldn't power on.  Completely dead this time.  Luckily still under warranty so it's in the shop getting fixed.  A full software based rover shack with one monitor is not optimal to say the least.
+No positive changes to the rover since [June VHF]({{< relref "2025-ARRL-June-VHF.md">}}).  One of the main computer monitors was acting a little flaky prior to June VHF not wanting to power up but finally did.  I went to start everything up again Field Day weekend and again the monitor wouldn't power on.  Completely dead this time.  Luckily still under warranty so it's in the shop getting fixed.  A full software based rover shack with one monitor is not optimal to say the least.
 
 As far as the contest goes, this new format is nothing short of terrible.  Didn't even try for SSB/CW weekend (4th of July?? really?).  Starting at 1200z for a rover in the US means you're either leaving the night before, getting up way too early, or just not going very far.  I opted for just not going very far and didn't even try to get there for the start.  Not much to work at 0700 local anyway.  The closest easily navigable corner for me is EN40/EN50/EM49/EM59, so that's where I went.  The 24hr format also pretty much limits this to a single corner contest.
 

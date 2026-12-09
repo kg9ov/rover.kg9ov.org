@@ -3,7 +3,7 @@ title: "2026 ARRL January VHF"
 date: 2026-01-31T09:53:20-06:00
 featured-image: "rover-2026-jan-vhf.jpg"
 ---
-No real changes to the rover that are meaningful to a VHF contest since the [last outing in September]({{< ref "2025-ARRL-September-VHF.md">}}).  I've made some additions to make it more conducive to HF operations and doing some [POTA activations](https://pota.app/#/profile/KG9OV) in between VHF contests though.  Turns out that came in handy for this contest.
+No real changes to the rover that are meaningful to a VHF contest since the [last outing in September]({{< relref "2025-ARRL-September-VHF.md">}}).  I've made some additions to make it more conducive to HF operations and doing some [POTA activations](https://pota.app/#/profile/KG9OV) in between VHF contests though.  Turns out that came in handy for this contest.
 
 The weather was expected to be miserable, but that's to be expected in January.  Not having a lot of motivation leading up to the contest just decided to stay close to home and hit what is becoming a pretty regular route for me.  Taum Sauk Mountain in EM47 on Saturday and the EM49/EM59/EN40/EN50 corner on Sunday.  After getting the van warmed up and some supplies packed in, I headed out.
 
