@@ -16,3 +16,6 @@ markup:
     renderHooks:
       link:
         useEmbedded: always
+
+params:
+  description: Documenting the trials and tribulations of building, modifying, breaking, repairing, operating, cussing, and sometimes even enjoying a rover.
