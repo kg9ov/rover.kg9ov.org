@@ -10,7 +10,7 @@
         {{- $p := . }}
         {{ range site.Menus.main }}
           {{- $active := $p.IsMenuCurrent "main" . -}}
-          <a class="nav-link{{ if $active }} active" aria-current="page{{ end }}" href="{{ .URL }}">{{ .Name }}</a>
+          <a class="nav-link{{ if $active }} active{{ end }}"{{ if $active }} aria-current="page"{{ end }} href="{{ .URL }}">{{ .Name }}</a>
         {{ end }}
       </div>
     </div>
