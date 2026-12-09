@@ -90,7 +90,7 @@ jobs:
           [[ "$loc" == "/about/" ]] || { echo "Unexpected redirect: $loc"; exit 1; }
 
           # Sections load
-          for p in /about/ /antennas/ /equipment/; do
+          for p in /about/ /antennas/ /equipment/ /contest/ /contest/page/2/; do
             curl -fsS -o /dev/null "http://localhost:8080$p"
           done
 

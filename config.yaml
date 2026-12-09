@@ -19,3 +19,6 @@ markup:
 
 params:
   description: Documenting the trials and tribulations of building, modifying, breaking, repairing, operating, cussing, and sometimes even enjoying a rover.
+
+pagination:
+  pagerSize: 9
