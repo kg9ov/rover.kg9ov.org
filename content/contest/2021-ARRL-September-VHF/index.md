@@ -11,7 +11,7 @@ like it could be a boring contest.
 
 Ended up getting home late Saturday to grab a few hours sleep
 holding out hope for a better Sunday.  Woke up later than I
-would have liked and wondered into the shack to check on
+would have liked and wandered into the shack to check on
 the propagation maps.  Bright red covering the grid corner
 I had planned on heading to and everything south from TX
 to the east coast.  With that, I headed off to a spot closer
