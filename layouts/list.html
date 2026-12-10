@@ -1,0 +1,19 @@
+{{ define "main" }}
+<div class="container">
+    <h1 class="mt-4 mb-4 border-bottom">{{ .Title }}</h1>
+    {{ .Content }}
+    {{ $pager := .Paginate .RegularPages.ByDate.Reverse }}
+    {{ range $pager.Pages }}
+    <article class="mb-4">
+        <h2 class="h4 mb-1"><a href="{{ .RelPermalink }}" class="read-more">{{ .Title }}</a></h2>
+        {{ if not .Date.IsZero }}
+        <p class="small text-body-secondary mb-1"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time></p>
+        {{ end }}
+        <p>{{ .Plain | htmlUnescape | truncate 300 }}</p>
+    </article>
+    {{ end }}
+    <div class="d-flex justify-content-center my-4">
+        {{ template "_internal/pagination.html" . }}
+    </div>
+</div>
+{{ end }}
